@@ -17,9 +17,9 @@ export function Navbar() {
           {/* §5.2 — font-mono 살짝 monospace 톤. Hero 이름과 중복 회피. */}
           <a
             href="#hero"
-            className="font-mono text-sm font-medium tracking-tight text-text no-underline hover:no-underline"
+            className="font-mono text-sm font-bold tracking-tight text-text no-underline hover:no-underline"
           >
-            jiyoung.dev
+            ziyoung&apos;s Room
           </a>
 
           <ul className="hidden items-center gap-6 text-sm md:flex">
