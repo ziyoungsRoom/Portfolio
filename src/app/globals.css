@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (kept so existing ThemeToggle component stays
+   functional — new spec §2 only defines light tokens, dark variant is a
+   conservative paper/ink inversion). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* === Design Tokens — spec §2 (rev), referenced from leeboa.com === */
+:root {
+  /* Brand palette */
+  --ink: #0e0e12;
+  --paper: #ececf2;
+  --paper-soft: #f5f5f8;
+  --paper-card: #ffffff;
+
+  --pink: #f39fb8;
+  --pink-deep: #e07799;
+  --pink-soft: #fbe0ea;
+
+  --mint: #62e6c2;
+  --mint-soft: #d6f7ec;
+
+  --muted: #9799a6;
+  --line: #d7d7de;
+
+  /* Legacy aliases — existing components still reference these names.
+     Per spec Quick Start, refactor is out of scope; map to new palette. */
+  --bg: var(--paper);
+  --surface: var(--paper-card);
+  --border: var(--line);
+  --border-strong: var(--ink);
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --text-subtle: var(--muted);
+  --tint: var(--paper-soft);
+}
+
+.dark {
+  --ink: #ececf2;
+  --paper: #0e0e12;
+  --paper-soft: #16161b;
+  --paper-card: #1c1c22;
+
+  --muted: #7a7b86;
+  --line: #2a2a32;
+
+  /* Legacy aliases re-bind to inverted vars automatically via the names
+     above (they reference --paper/--ink/etc.). */
+  --bg: var(--paper);
+  --surface: var(--paper-card);
+  --border: var(--line);
+  --border-strong: var(--ink);
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --text-subtle: var(--muted);
+  --tint: var(--paper-soft);
+}
+
+@theme inline {
+  /* Fonts — next/font sets the underlying --font-* vars on <html>. */
+  --font-display: var(--font-archivo-black), var(--font-noto-kr),
+    "Archivo Black", "Noto Sans KR", system-ui, sans-serif;
+  --font-sans: var(--font-archivo), var(--font-noto-kr), "Archivo",
+    "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
+
+  /* Colors — spec names */
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-paper-card: var(--paper-card);
+  --color-pink: var(--pink);
+  --color-pink-deep: var(--pink-deep);
+  --color-pink-soft: var(--pink-soft);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  /* Colors — legacy aliases (bg / surface / text / border / etc.) */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-tint: var(--tint);
+
+  /* Type scale — spec §2 Typography (H1 desktop cap revised to 68px) */
+  --text-h1: clamp(48px, 7vw, 68px);
+  --text-h2: clamp(36px, 5vw, 56px);
+  --text-h3: clamp(24px, 3vw, 32px);
+  --text-h4: 20px;
+  --text-body: 16px;
+  --text-small: 13px;
+  --text-meta: 12px;
+
+  --tracking-caps: 0.08em;
+  --tracking-tight: -0.01em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Section-level snap. `proximity` lets users freely scroll within long
+       sections (e.g. Projects card with full troubleshooting list) but
+       gently snaps near section boundaries. */
+    scroll-snap-type: y proximity;
+  }
+
+  body {
+    background-color: var(--paper);
+    /* Spec §2 signature dot texture — radial-gradient at 7px tile. */
+    background-image: radial-gradient(
+      rgba(14, 14, 18, 0.045) 1px,
+      transparent 1.4px
+    );
+    background-size: 7px 7px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      rgba(236, 236, 242, 0.05) 1px,
+      transparent 1.4px
+    );
+  }
+
+  /* Global heading defaults — spec §2 (rev): H1-H3 always UPPERCASE in
+     Archivo Black; Korean fallback inherits Noto Sans KR weight 900. */
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    line-height: 0.95;
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+  }
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: var(--text-h4);
+    line-height: 1.25;
+  }
+
+  /* Focus ring — pink-deep per spec §2 (rev). */
+  :focus-visible {
+    outline: 2px solid var(--pink-deep);
+    outline-offset: 3px;
+  }
+
+  /* Links: hover-only underline using muted decoration (preserves spec
+     §2.7 link interaction). */
+  a {
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--pink-soft);
+    color: var(--ink);
+  }
+}
