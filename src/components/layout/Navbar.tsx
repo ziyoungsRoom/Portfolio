@@ -3,8 +3,8 @@ import { ThemeToggle } from "../ui/ThemeToggle";
 
 // Spec §5.2 — 우측 링크 3개, 좌측 브랜드는 이니셜/풀네임 금지.
 const NAV_LINKS = [
+  { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
-  { href: "#now", label: "Now" },
   { href: "#contact", label: "Contact" },
 ] as const;
 
