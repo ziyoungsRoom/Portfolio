@@ -327,17 +327,6 @@ export const projects: Project[] = [
     // Figma 프레임(node 10235-517 → 10238-586) 내용을 순서대로 옮긴 상세.
     detail: [
       {
-        // 프로젝트 소개 위 대표 목업 블록 (제목 없이 이미지만, 50%).
-        blocks: [
-          {
-            kind: "image",
-            src: "/syrub/mock-up.png",
-            alt: "시럽 앱 화면 목업 — 추천·관심 탭",
-            width: "half",
-          },
-        ],
-      },
-      {
         heading: "프로젝트 소개",
         blocks: [
           {
@@ -377,12 +366,6 @@ export const projects: Project[] = [
         heading: "1. 키보드 노출 시 입력 필드가 가려지는 이슈 해결",
         blocks: [
           {
-            kind: "image",
-            src: "/syrub/trouble-shooting1.png",
-            alt: "자기소개 입력 화면 — 키보드 노출 시 입력 영역 가림 개선 전/후",
-            width: "half",
-          },
-          {
             kind: "labeled",
             label: "문제",
             items: [
@@ -417,12 +400,6 @@ export const projects: Project[] = [
       {
         heading: "2. Toast 메시지 중첩 노출되는 이슈 해결",
         blocks: [
-          {
-            kind: "image",
-            src: "/syrub/trouble-shooting2.png",
-            alt: "채팅 목록 화면 — 상단 안내 토스트 배너",
-            width: "half",
-          },
           {
             kind: "labeled",
             label: "문제",
